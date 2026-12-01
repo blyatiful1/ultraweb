@@ -34,6 +34,8 @@ components/motion/        thin client wrappers
 lib/                      utils, fonts, data/*
 ```
 
+A component the primitives do not give (a carousel, a command palette, an animated showpiece) may come from a shadcn-format registry. `references/registries.md` says how to find, vet, add and re-token one.
+
 ## Params, searchParams and the proxy file
 
 `params` and `searchParams` are Promises everywhere: pages, layouts, `generateMetadata`, route handlers, `opengraph-image`.

@@ -38,6 +38,17 @@ test('no two packs share a type family or a title', () => {
   }
 });
 
+test('every pack a kit moment names exists, and show lists the moments for a pack', () => {
+  const catalog = JSON.parse(readFileSync(join(root, 'kit', 'moments', 'index.json'), 'utf8'));
+  const named = new Set(catalog.flatMap((e) => e.packs || []));
+  assert.ok(named.size > 0, 'no moment names a pack');
+  for (const id of named) assert.ok(names.includes(id), `a kit moment names the pack "${id}", which does not exist`);
+  const withMoments = catalog.find((e) => (e.packs || []).length);
+  const r = run(['show', withMoments.packs[0]]);
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, new RegExp(`^    ${withMoments.name}: `, 'm'));
+});
+
 test('list gives a small model what it needs to choose', () => {
   const r = run(['list']);
   assert.equal(r.status, 0, r.stderr);

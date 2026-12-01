@@ -111,9 +111,9 @@ python3 -m http.server 4173 -d site
 node <plugin>/scripts/gates.mjs --url http://localhost:4173 --project .
 ```
 
-Plugin maintainers: `node --test tests/kit.test.mjs` runs every moment's demo through the
-harness (both viewports, reduced motion, no JavaScript, cleanup and remount).
+Maintainers: `node --test tests/kit.test.mjs` runs every moment's demo through the
+harness (two viewports, reduced motion, no JS, cleanup, remount).
 
 ## Catalog schema (`moments/index.json`)
 
-`{ "name", "kind": "type|scroll|image|canvas|webgl|cursor|transition", "needs": ["none"|"photos"|"sequence"], "fits": ["product"|"studio"|"shop"|"editorial"|"place"|"launch"], "intensity": 1|2|3, "bytes": <moment.js + moment.css>, "summary" }`
+`{ "name", "kind": "type|scroll|image|canvas|webgl|cursor|transition|data|control", "needs": ["none"|"photos"|"sequence"], "fits": ["product"|"studio"|"shop"|"editorial"|"place"|"launch"], "intensity": 1|2|3, "bytes": <moment.js + moment.css>, "summary", "packs"? }`

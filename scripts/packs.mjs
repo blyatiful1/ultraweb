@@ -57,6 +57,25 @@ function manifest(name) {
 
 const arr = (v) => (Array.isArray(v) ? v : []);
 
+// kit moments whose catalog entry names this pack: effects the builder may mount in it
+function momentsFor(name) {
+  try {
+    const cat = JSON.parse(readFileSync(join(ROOT, '..', 'kit', 'moments', 'index.json'), 'utf8'));
+    return cat.filter((e) => e && Array.isArray(e.packs) && e.packs.includes(name));
+  } catch {
+    return [];
+  }
+}
+function momentLines(name) {
+  const ms = momentsFor(name);
+  if (!ms.length) return '';
+  return (
+    `  moments (optional, at most one per page):\n` +
+    ms.map((e) => `    ${e.name}: ${e.summary}`).join('\n') +
+    `\n  To mount one, copy kit/moments/<name>/ from the plugin to site/moments/<name>/ and paste the markup from its README.\n`
+  );
+}
+
 function list(asJson) {
   const all = names().map(manifest);
   if (asJson) return void process.stdout.write(JSON.stringify(all, null, 2) + '\n');
@@ -82,7 +101,8 @@ function show(name) {
   process.stdout.write(
     `${m.name}  (${m.title})\n  ${m.character}\n  suits: ${arr(m.suits).join(', ')}\n  not for: ${arr(m.notFor).join(', ')}\n  signature: ${m.signature}\n` +
       `  colourways: ${arr(m.colourways).join(', ')}\n  first screens: ${arr(m.firstScreens).join(', ')}\n  fonts: ${arr(m.fonts).join(', ')}\n` +
-      `  files: PACK.md ${size('PACK.md')}, pack.css ${size('pack.css')}, catalogue.html ${size('catalogue.html')}, pack.js ${size('pack.js')}\n  at: ${dir}\n`
+      `  files: PACK.md ${size('PACK.md')}, pack.css ${size('pack.css')}, catalogue.html ${size('catalogue.html')}, pack.js ${size('pack.js')}\n  at: ${dir}\n` +
+      momentLines(name)
   );
 }
 
@@ -94,7 +114,7 @@ function install(name, into, force) {
   if (existsSync(dest) && !force) die(`${dest} already exists: remove it or pass --force`);
   mkdirSync(project, { recursive: true });
   cpSync(join(ROOT, name), dest, { recursive: true, force: true });
-  process.stdout.write(`installed ${name} at ${dest}\nRead pack/PACK.md and pack/catalogue.html completely before writing anything.\n`);
+  process.stdout.write(`installed ${name} at ${dest}\nRead pack/PACK.md and pack/catalogue.html completely before writing anything.\n${momentLines(name)}`);
 }
 
 function check(only) {
@@ -130,6 +150,7 @@ function check(only) {
       if (!existsSync(join(dir, u[1].split(/[?#]/)[0]))) bad(`pack.css refers to a missing file: ${u[1]}`);
     }
     if (!/pack\.css/.test(cat)) bad('catalogue.html does not link pack.css');
+    for (const t of ['--background', '--foreground', '--primary', '--primary-foreground', '--border', '--font-display', '--font-sans']) if (!new RegExp(`${t}\\s*:`).test(css)) bad(`pack.css does not define ${t} (the bridge that lets kit moments take the colourway)`);
   }
   if (problems.length) {
     process.stdout.write(problems.map((p) => `FAIL  ${p}`).join('\n') + '\n');
