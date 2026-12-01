@@ -442,3 +442,13 @@ fieldset.field legend{padding:0;margin-bottom:.35rem}
 .el-row{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem}
 .el-box{padding:clamp(1.25rem,3vw,2rem);border:4px solid var(--fg);border-radius:.9rem}
 .stack>*+*{margin-top:var(--stack,2.5rem)}
+
+/* ---------- Bridge to the plugin's kit ---------------------------------------
+   The names that kit moments read, mapped to this pack's colourway and type. */
+:root {
+  --background: var(--ground); --foreground: var(--text); --muted-foreground: var(--muted);
+  --card: var(--band); --card-foreground: var(--band-text);
+  --primary: var(--accent); --primary-foreground: var(--accent-text); --accent-foreground: var(--accent-text);
+  --border: var(--line); --ring: var(--accent); --radius: var(--r);
+  --font-display: var(--display); --font-sans: var(--body);
+}

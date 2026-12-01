@@ -569,3 +569,13 @@ html:not(.js) [data-view]::before { content: attr(data-label); display: block; p
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 @media print { .site-head, .skip, .menu { display: none; } body { background: #fff; color: #000; } }
+
+/* ---------- Bridge to the plugin's kit ---------------------------------------
+   The names that kit moments read, mapped to this pack's colourway and type. */
+:root {
+  --background: var(--ground); --foreground: var(--text); --muted-foreground: var(--muted);
+  --card: var(--band); --card-foreground: var(--band-text);
+  --primary: var(--accent); --primary-foreground: var(--on-accent); --accent-foreground: var(--on-accent);
+  --border: var(--line); --ring: var(--accent); --radius: 4px;
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif; --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
+}

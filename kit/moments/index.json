@@ -15,7 +15,15 @@
     ],
     "intensity": 1,
     "bytes": 6487,
-    "summary": "Headline or paragraph rises line by line from behind a mask, once, measured from the real layout."
+    "summary": "Headline or paragraph rises line by line from behind a mask, once, measured from the real layout.",
+    "packs": [
+      "console",
+      "fieldbook",
+      "nocturne",
+      "periodical",
+      "shopfront",
+      "vitrine"
+    ]
   },
   {
     "name": "type-scrub",
@@ -32,7 +40,14 @@
     ],
     "intensity": 2,
     "bytes": 5452,
-    "summary": "Statement whose words go from muted to full colour in reading order as it scrolls through; reversible, no pinning."
+    "summary": "Statement whose words go from muted to full colour in reading order as it scrolls through; reversible, no pinning.",
+    "packs": [
+      "console",
+      "fieldbook",
+      "nocturne",
+      "periodical",
+      "vitrine"
+    ]
   },
   {
     "name": "marquee-type",
@@ -49,7 +64,11 @@
     ],
     "intensity": 2,
     "bytes": 6711,
-    "summary": "Oversized looping line of text with scroll-velocity nudge, pause button, and static wrapped fallback."
+    "summary": "Oversized looping line of text with scroll-velocity nudge, pause button, and static wrapped fallback.",
+    "packs": [
+      "fieldbook",
+      "shopfront"
+    ]
   },
   {
     "name": "pinned-chapters",
@@ -199,6 +218,9 @@
     ],
     "intensity": 2,
     "bytes": 16115,
-    "summary": "Thousands of soft points in a curl-noise flow that dodge the pointer and gather into a word from the page (or an SVG path) as the section crosses mid-screen; word stays as real text."
+    "summary": "Thousands of soft points in a curl-noise flow that dodge the pointer and gather into a word from the page (or an SVG path) as the section crosses mid-screen; word stays as real text.",
+    "packs": [
+      "nocturne"
+    ]
   }
 ]

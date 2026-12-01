@@ -25,6 +25,8 @@ Each pack holds:
 - `catalogue.html`: every pattern and interface element once, with a comment before each saying what it is for and what the builder supplies
 - `fonts/`: self-hosted
 
+Each pack also maps the kit's token names to its own colourway, so a kit moment (`kit/README.md`) mounted in a pack page takes the pack's colours and type. A moment's catalog entry names the packs it suits, and `packs.mjs show <name>` lists them.
+
 Every pack has three colourways, three first screens, its own buttons, form controls, status marks, notices, table, disclosure and picture slot, and no type family in common with another pack. `tests/packs.test.mjs` runs the structural check and the accessibility and responsive gates on every catalogue.
 
 ## What is and is not known

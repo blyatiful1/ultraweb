@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 import { randomInt } from 'node:crypto';
 
 const KIT = join(dirname(fileURLToPath(import.meta.url)), '..', 'kit', 'moments');
-export const KINDS = ['type', 'scroll', 'image', 'canvas', 'webgl', 'cursor', 'transition'];
+export const KINDS = ['type', 'scroll', 'image', 'canvas', 'webgl', 'cursor', 'transition', 'data', 'control'];
 export const NEEDS = ['none', 'photos', 'sequence'];
 export const FITS = ['product', 'studio', 'shop', 'editorial', 'place', 'launch'];
 const KEEP = 24; // picks kept in history
@@ -41,6 +41,8 @@ export function validateEntry(e) {
   if (![1, 2, 3].includes(e.intensity)) p.push('intensity must be 1, 2 or 3');
   if (!Number.isInteger(e.bytes) || e.bytes <= 0) p.push('bytes must be a positive integer');
   if (typeof e.summary !== 'string' || !e.summary.trim()) p.push('summary must be a non-empty string');
+  // optional: the design packs (packs/<id>) this moment may be mounted in
+  if (e.packs !== undefined && (!Array.isArray(e.packs) || e.packs.some((x) => typeof x !== 'string' || !/^[a-z][a-z0-9-]*$/.test(x)))) p.push('packs must be an array of pack ids');
   return p;
 }
 

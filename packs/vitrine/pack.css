@@ -484,3 +484,13 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   .fs-statement__plate { width: 78%; }
   .people .slot { aspect-ratio: 1; }
 }
+
+/* ---------- Bridge to the plugin's kit ---------------------------------------
+   The names that kit moments read, mapped to this pack's colourway and type. */
+:root {
+  --background: var(--ground); --foreground: var(--text); --muted-foreground: var(--muted);
+  --card: var(--band); --card-foreground: var(--band-text);
+  --primary: var(--accent); --primary-foreground: var(--accent-text); --accent-foreground: var(--accent-text);
+  --border: var(--line); --ring: var(--accent); --radius: 0px;
+  --font-display: var(--serif); --font-sans: var(--sans);
+}

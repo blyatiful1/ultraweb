@@ -30,10 +30,13 @@ const kitDir = join(root, 'kit');
 const momentsDir = join(kitDir, 'moments');
 const cli = join(root, 'scripts', 'moments.mjs');
 
+// KIT_ONLY=name,name limits the per-moment checks to those moments (for authoring one at a time)
+const ONLY = String(process.env.KIT_ONLY || '').split(',').map((s) => s.trim()).filter(Boolean);
 const momentNames = () =>
   existsSync(momentsDir)
     ? readdirSync(momentsDir)
         .filter((d) => statSync(join(momentsDir, d)).isDirectory() && existsSync(join(momentsDir, d, 'demo.html')))
+        .filter((d) => !ONLY.length || ONLY.includes(d))
         .sort()
     : [];
 const readCatalog = () => {

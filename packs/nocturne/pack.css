@@ -483,3 +483,13 @@ textarea.nc-input { min-height: 8rem; resize: vertical; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 @media print { body::before, body::after { display: none; } }
 .nc-ticket__main h2 { margin-bottom: .75rem; }
+
+/* ---------- Bridge to the plugin's kit ---------------------------------------
+   The names that kit moments read, mapped to this pack's colourway and type. */
+:root {
+  --background: var(--ground); --foreground: var(--text); --muted-foreground: var(--muted);
+  --card: var(--band); --card-foreground: var(--band-text);
+  --primary: var(--accent); --primary-foreground: var(--on-accent); --accent-foreground: var(--on-accent);
+  --border: var(--line); --ring: var(--accent); --radius: 8px;
+  --font-display: var(--serif); --font-sans: var(--sans);
+}

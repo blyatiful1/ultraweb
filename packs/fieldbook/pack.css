@@ -604,3 +604,13 @@ table { border-collapse: collapse; width: 100%; }
 }
 
 @media print { .fb-header, .fb-skip, .fb-form { display: none; } body { background: #fff; color: #000; } }
+
+/* ---------- Bridge to the plugin's kit ---------------------------------------
+   The names that kit moments read, mapped to this pack's colourway and type. */
+:root {
+  --background: var(--ground); --foreground: var(--text); --muted-foreground: var(--muted);
+  --card: var(--band); --card-foreground: var(--band-text);
+  --primary: var(--accent); --primary-foreground: var(--on-accent); --accent-foreground: var(--on-accent);
+  --border: var(--line); --ring: var(--accent); --radius: 0px;
+  --font-display: var(--f-display); --font-sans: var(--f-text);
+}

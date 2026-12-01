@@ -609,3 +609,13 @@ legend { margin-bottom: 0.35rem; }
 .specimen__name { font: 600 1.125rem/1.3 var(--sans); letter-spacing: 0; }
 .specimen__row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
 .specimen__grid { display: grid; gap: 1.75rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+
+/* ---------- Bridge to the plugin's kit ---------------------------------------
+   The names that kit moments read, mapped to this pack's colourway and type. */
+:root {
+  --background: var(--ground); --foreground: var(--text); --muted-foreground: var(--muted);
+  --card: var(--band); --card-foreground: var(--band-text);
+  --primary: var(--accent); --primary-foreground: var(--accent-ink); --accent-foreground: var(--accent-ink);
+  --border: var(--line); --ring: var(--accent); --radius: 0px;
+  --font-display: var(--serif); --font-sans: var(--sans);
+}

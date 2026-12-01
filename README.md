@@ -125,7 +125,11 @@ Scripts do the rest of what is easy to get wrong:
 
 ### Design packs
 
-A design pack is a complete look for one-page sites, authored once by a strong model and then reused: a stylesheet, a catalogue of every pattern and interface element, fonts and a small script. A small model chooses a pack by the client's subject (`node <plugin>/scripts/packs.mjs list`), fills its patterns with the client's content, adds no CSS of its own and runs the finish pass. Six packs ship in `packs/`: `fieldbook`, `nocturne`, `periodical`, `shopfront`, `vitrine` and `console`. `packs/README.md` says what each is for and what has and has not been tested.
+A design pack is a complete look for one-page sites, authored once by a strong model and then reused: a stylesheet, a catalogue of every pattern and interface element, fonts and a small script. A small model chooses a pack by the client's subject (`node <plugin>/scripts/packs.mjs list`), fills its patterns with the client's content, adds no CSS of its own and runs the finish pass. Six packs ship in `packs/`: `fieldbook`, `nocturne`, `periodical`, `shopfront`, `vitrine` and `console`. `packs/README.md` says what each is for and what has and has not been tested. A pack page can also mount one kit moment; each pack maps the kit's tokens to its own colourway.
+
+### Components from registries
+
+On the Next.js tiers a build may take a component from a shadcn-format registry such as the shadcn/ui registry or 21st.dev. `references/registries.md` says how to find one, when to turn it down (a second animation library, a missing licence, the registry's most copied effect), and how to make it the site's own. Nothing from a third-party registry is bundled with the plugin: those components are React, belong to their authors and are fetched at build time. The plugin's own ready-made effects are the kit moments; `kit/AUTHORING.md` is their contract and `.claude/workflows/author-moments.js` is a workflow that plans, writes, reviews and indexes new ones in batches.
 
 ### Gates
 
